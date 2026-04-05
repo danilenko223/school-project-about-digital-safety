@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Цифровая безопасность</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0c0c0c;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    /* шапка */
+    header {
+      background-color: #111;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #00ff88;
+    }
+
+    header img {
+      width: 80px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      color: #00ff88;
+    }
+
+    header p {
+      color: #aaa;
+      margin-top: 8px;
+    }
+
+    /* навигация */
+    nav {
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 14px;
+    }
+
+    nav a {
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 15px;
+      background-color: #00ff88;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 2px solid #00cc66;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #008b46;
+    }
+
+    /* секции */
+    section {
+      padding: 50px 60px;
+    }
+
+    section h2 {
+      font-size: 26px;
+      color: #00ff88;
+      margin-bottom: 20px;
+    }
+
+    /* карточки угроз */
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #00ff88;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* советы */
+    .tips {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tip {
+      background-color: #1a1a1a;
+      border-left: 4px solid #00ff88;
+      padding: 14px 18px;
+      border-radius: 4px;
+      font-size: 15px;
+      color: #ccc;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tip img {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    /* таблица */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th {
+      background-color: #00ff88;
+      color: #000;
+      padding: 12px;
+      text-align: left;
+    }
+
+    #th1 {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    #th3 {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #333;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background-color: #1e1e1e;
+    }
+
+    /* форма */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 400px;
+    }
+
+    form input, form textarea {
+      background-color: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 12px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    form input:focus, form textarea:focus {
+      border-color: #00ff88;
+    }
+
+    form button {
+      background-color: #00ff88;
+      color: #000;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #00cc66;
+    }
+
+    /* подвал */
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 13px;
+      border-top: 1px solid #333;
+    }
+
+    /* разделитель между секциями */
+    .divider {
+      border: none;
+      border-top: 1px solid #222;
+    }
+
+    #mainn {
+      text-align: center;
+      background-color: #1a1a1a;
+      border-top: 10px solid #1a1a1a;
+      font-weight: bold;
+      font-size: 20px;
+      color: #00ff88;
+    }
+
+    /* баннер */
+    .banner {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- шапка -->
+  <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/2092/2092663.png" alt="замок">
+    <h1>Цифровая безопасность</h1>
+    <p>Узнай как защитить себя в интернете</p>
+  </header>
+
+  <!-- баннер под шапкой -->
+  <img class="banner" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1400&q=80" alt="кибербезопасность">
+
+  <p id="mainn">Основные части:</p>
+
+  <!-- навигация -->
+  <nav>
+    <a href="#threats">Угрозы</a>
+    <a href="#tips">Советы</a>
+    <a href="#compare">Сравнение</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+
+  <!-- угрозы -->
+  <section id="threats">
+    <h2>Основные угрозы в интернете</h2>
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2092/2092757.png" alt="фишинг">
+        <h3>Фишинг</h3>
+        <p>Мошенники создают поддельные сайты и письма, чтобы украсть твои логины и пароли.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2833/2833063.png" alt="вирус">
+        <h3>Вирусы</h3>
+        <p>Вредоносные программы, которые попадают на устройство и крадут данные или ломают систему.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="пароль">
+        <h3>Слабые пароли</h3>
+        <p>Пароль «12345» взламывается за секунду. Простые пароли — главная уязвимость большинства людей.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1006/1006363.png" alt="wifi">
+        <h3>Публичный Wi-Fi</h3>
+        <p>В кафе или торговом центре твой трафик могут перехватить. Не заходи в банк через общественный Wi-Fi.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1680/1680012.png" alt="мошенник">
+        <h3>Социальная инженерия</h3>
+        <p>Мошенники притворяются техподдержкой или другом, чтобы выманить пароль или деньги.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- советы -->
+  <section id="tips">
+    <h2>Как защитить себя — 5 правил</h2>
+    <div class="tips">
+      <div class="tip">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="">
+        <div><strong>Используй сложные пароли.</strong> Минимум 12 символов, буквы, цифры и знаки. Разные пароли на каждом сайте.</div>
+      </div>
+      <div class="tip">
+        <img src="https://cdn-icons-png.flaticon.com/512/2092/2092663.png" alt="">
+        <div><strong>Включи двухфакторную аутентификацию (2FA).</strong> Даже если пароль украдут — без телефона не войдут.</div>
+      </div>
+      <div class="tip">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="">
+        <div><strong>Не переходи по подозрительным ссылкам.</strong> Перед кликом посмотри на адрес ссылки — он должен совпадать с сайтом.</div>
+      </div>
+      <div class="tip">
+        <img src="https://cdn-icons-png.flaticon.com/512/2897/2897120.png" alt="">
+        <div><strong>Обновляй приложения и систему.</strong> Обновления закрывают дыры в безопасности.</div>
+      </div>
+      <div class="tip">
+        <img src="https://cdn-icons-png.flaticon.com/512/1680/1680012.png" alt="">
+        <div><strong>Не доверяй незнакомцам в сети.</strong> Никогда не отправляй личные данные, фото и деньги людям, которых не знаешь лично.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- таблица сравнения -->
+  <section id="compare">
+    <h2>Сравнение — безопасно или нет?</h2>
+    <table>
+      <tr>
+        <th id="th1">Действие</th>
+        <th id="th2">Безопасно ли?</th>
+        <th id="th3">Почему</th>
+      </tr>
+      <tr>
+        <td>Один пароль на все сайты</td>
+        <td>❌ Нет</td>
+        <td>Взломают один — взломают все</td>
+      </tr>
+      <tr>
+        <td>2FA через приложение</td>
+        <td>✅ Да</td>
+        <td>Дополнительный уровень защиты</td>
+      </tr>
+      <tr>
+        <td>Открытый Wi-Fi без VPN</td>
+        <td>❌ Нет</td>
+        <td>Трафик легко перехватить</td>
+      </tr>
+      <tr>
+        <td>HTTPS-сайты</td>
+        <td>✅ Да</td>
+        <td>Данные передаются зашифрованно</td>
+      </tr>
+      <tr>
+        <td>Скачивать программы с торрентов</td>
+        <td>❌ Нет</td>
+        <td>Часто содержат вирусы</td>
+      </tr>
+      <tr>
+        <td>Менеджер паролей</td>
+        <td>✅ Да</td>
+        <td>Хранит и генерирует сложные пароли</td>
+      </tr>
+    </table>
+  </section>
+
+  <hr class="divider">
+
+  <!-- контакт -->
+  <section id="contact">
+    <h2>Есть вопросы? Напиши нам</h2>
+    <form>
+      <input type="text" placeholder="Твоё имя">
+      <input type="email" placeholder="Email">
+      <textarea rows="4" placeholder="Твой вопрос:"></textarea>
+      <button type="submit">Отправить</button>
+    </form>
+  </section>
+
+  <!-- подвал -->
+  <footer>
+    <p>© 2025 Цифровая безопасность. Школьный проект.</p>
+  </footer>
+
+</body>
+</html>
